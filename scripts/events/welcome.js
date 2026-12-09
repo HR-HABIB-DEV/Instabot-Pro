@@ -12,22 +12,17 @@ const BRAND = "By eryxenx & Habib";
 const SCALE = 2;                     // 2 = crisp 2400×1260 output. Use 1 for smaller files.
 const W = 1200, H = 630;
 
-// Prefer env/config. The fallback is the original token so nothing breaks on upgrade.
-// Move it out of source control when you can.
 const ACCESS_TOKEN =
   process.env.FB_GRAPH_TOKEN ||
   global.GoatBot.config.fbGraphToken ||
   "6628568379%7Cc1e620fa708a1d5696fb991c1bde5662";
 
-// Optional: drop Inter and NotoSansBengali .ttf files into ./assets/fonts for identical
-// rendering on every server (Linux hosts usually lack "Segoe UI").
 (function loadFonts() {
   const dir = path.join(__dirname, "assets", "fonts");
   const files = [
     ["Inter-Regular.ttf", "Inter", "400"],
     ["Inter-SemiBold.ttf", "Inter", "600"],
     ["Inter-Bold.ttf", "Inter", "700"],
-    // Bengali fonts: keep these files in ./assets/fonts
     ["NotoSansBengali-Regular.ttf", "Noto Sans Bengali", "400"],
     ["NotoSansBengali-Bold.ttf", "Noto Sans Bengali", "700"]
   ];
@@ -46,25 +41,28 @@ const ACCESS_TOKEN =
 
 const FONT = '"Inter","Noto Sans Bengali","Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif';
 
-// Design tokens (all text colors verified ≥ 4.5:1 on the dark surface)
+// Upgraded Cyber-Luxury Design Tokens
 const T = {
-  bg:        "#070A12",
-  text:      "#F4F6FB",
-  muted:     "rgba(244,246,251,0.74)",
-  faint:     "rgba(244,246,251,0.10)",
-  glass:     "rgba(255,255,255,0.045)",
-  glassHi:   "rgba(255,255,255,0.07)",
-  emerald:   "#34D399",
+  bg:        "#05070E",
+  surface:   "#0B0F1D",
+  text:      "#F8FAFC",
+  muted:     "rgba(248, 250, 252, 0.68)",
+  faint:     "rgba(255, 255, 255, 0.09)",
+  glass:     "rgba(15, 23, 42, 0.55)",
+  glassHi:   "rgba(30, 41, 59, 0.55)",
+  emerald:   "#10B981",
+  mint:      "#34D399",
   cyan:      "#38BDF8",
-  violet:    "#A78BFA",
-  gold:      "#FBBF24"
+  violet:    "#8B5CF6",
+  pink:      "#EC4899",
+  gold:      "#F59E0B"
 };
 
 module.exports = {
   config: {
     name: "welcome",
-    version: "9.0",
-    author: "EryXenX (upgraded)",
+    version: "9.2",
+    author: "EryXenX & Habib (Style Upgraded)",
     category: "events"
   },
 
@@ -90,7 +88,6 @@ module.exports = {
     const inviterID  = event.author;
     const data       = threadData.data || {};
 
-    // Bot itself was added
     if (added.some(u => u.userFbId == botID)) {
       if (nickNameBot) await api.changeNickname(nickNameBot, threadID, botID).catch(() => {});
       await message.send(getLang("botAddedMessage", prefix));
@@ -99,7 +96,6 @@ module.exports = {
     const members = added.filter(u => u.userFbId != botID);
     if (!members.length) return;
 
-    // Shared across every newcomer in this event → load once
     const totalMembers = event.participantIDs.length;
     const inviterName  = await usersData.getName(inviterID);
     const [inviterImg, groupImg] = await Promise.all([
@@ -113,13 +109,12 @@ module.exports = {
       const user     = members[i];
       const userID   = user.userFbId;
       const userName = user.fullName;
-      // Approximate join order when several people are added at once
       const memberCount = totalMembers - (members.length - 1 - i);
 
       const vars = { userName, userTag: userName, threadName, memberCount, inviterName };
       const welcomeMessage = template.replace(
         /\{(userName|userTag|threadName|memberCount|inviterName)\}/g,
-        (_, k) => String(vars[k] ?? "")          // function form: names containing "$&" can't corrupt output
+        (_, k) => String(vars[k] ?? "")
       );
 
       let imagePath = null;
@@ -190,9 +185,6 @@ async function getGroupImage(threadID, api) {
 /* ──────────────────────────────────────────────────────────────
  * TEXT HELPERS
  * ────────────────────────────────────────────────────────────── */
-
-// Only repair names that are actually mojibake (UTF-8 bytes read as latin1).
-// The old version re-decoded every string and could corrupt valid names like "José".
 function fixMojibake(str) {
   if (!str) return "";
   if (!/[\u00C2-\u00F4][\u0080-\u00BF]/.test(str)) return str;
@@ -202,8 +194,6 @@ function fixMojibake(str) {
   } catch { return str; }
 }
 
-// NFKC folds math-bold / fullwidth / circled / script letters to plain text
-// (replaces ~60 lines of hand-rolled code-point tables).
 function readableText(str) {
   return fixMojibake(str).normalize("NFKC").replace(/\s+/g, " ").trim();
 }
@@ -243,7 +233,7 @@ function wrapLines(ctx, text, maxW, maxLines) {
   if (cur) lines.push(cur);
 
   const out = [];
-  for (let line of lines) {            // hard-break tokens wider than the box (long names, CJK)
+  for (let line of lines) {
     while (line.length > 1 && ctx.measureText(line).width > maxW) {
       let i = line.length;
       while (i > 1 && ctx.measureText(line.slice(0, i)).width > maxW) i--;
@@ -261,7 +251,6 @@ function wrapLines(ctx, text, maxW, maxLines) {
   return out.length ? out : [""];
 }
 
-// Largest size at which the text fits in `maxLines` without truncation
 function fitBlock(ctx, text, maxW, maxLines, maxSize, minSize, weight = 700) {
   for (let size = maxSize; size >= minSize; size--) {
     ctx.font = `${weight} ${size}px ${FONT}`;
@@ -272,11 +261,11 @@ function fitBlock(ctx, text, maxW, maxLines, maxSize, minSize, weight = 700) {
   return { lines: wrapLines(ctx, text, maxW, maxLines), size: minSize };
 }
 
-// Letter-spaced text without relying on ctx.letterSpacing (missing in older node-canvas)
 function spacedWidth(ctx, text, gap) {
   const chars = Array.from(text);
   return chars.reduce((a, c) => a + ctx.measureText(c).width, 0) + gap * (chars.length - 1);
 }
+
 function drawSpaced(ctx, text, x, y, gap, align = "left") {
   const chars = Array.from(text);
   const total = spacedWidth(ctx, text, gap);
@@ -288,7 +277,7 @@ function drawSpaced(ctx, text, x, y, gap, align = "left") {
 }
 
 /* ──────────────────────────────────────────────────────────────
- * SHAPE HELPERS
+ * SHAPE & STYLE HELPERS
  * ────────────────────────────────────────────────────────────── */
 function rrect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -300,9 +289,11 @@ function rrect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function sparkle(ctx, cx, cy, r, color) {   // vector 4-point star (no emoji / font dependency)
+function sparkle(ctx, cx, cy, r, color) {
   ctx.save();
   ctx.fillStyle = color;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 10;
   ctx.beginPath();
   ctx.moveTo(cx, cy - r);
   ctx.quadraticCurveTo(cx, cy, cx + r, cy);
@@ -321,7 +312,7 @@ function blob(ctx, x, y, r, rgb, a) {
   ctx.fillRect(x - r, y - r, r * 2, r * 2);
 }
 
-function cover(ctx, img, x, y, w, h) {        // object-fit: cover
+function cover(ctx, img, x, y, w, h) {
   const ir = img.width / img.height, r = w / h;
   let sx = 0, sy = 0, sw = img.width, sh = img.height;
   if (ir > r) { sw = img.height * r; sx = (img.width - sw) / 2; }
@@ -329,17 +320,33 @@ function cover(ctx, img, x, y, w, h) {        // object-fit: cover
   ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
 
-function glass(ctx, x, y, w, h, r, fill = T.glass) {
+function glass(ctx, x, y, w, h, r, fill = T.glass, border = T.faint) {
   ctx.save();
   ctx.fillStyle = fill;
   rrect(ctx, x, y, w, h, r); ctx.fill();
-  ctx.strokeStyle = T.faint; ctx.lineWidth = 1;
+  ctx.strokeStyle = border; ctx.lineWidth = 1.2;
   rrect(ctx, x + 0.5, y + 0.5, w - 1, h - 1, r); ctx.stroke();
   ctx.restore();
 }
 
-// Photo avatar, or a gradient monogram when there is no photo (replaces the 👤 emoji)
-function avatar(ctx, img, cx, cy, r, name, c1 = T.emerald, c2 = T.cyan) {
+// Tech corner accents for cyber aesthetic
+function drawCornerBrackets(ctx, x, y, w, h, len, color) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+  // Top-Left
+  ctx.beginPath(); ctx.moveTo(x, y + len); ctx.lineTo(x, y); ctx.lineTo(x + len, y); ctx.stroke();
+  // Top-Right
+  ctx.beginPath(); ctx.moveTo(x + w - len, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + len); ctx.stroke();
+  // Bottom-Left
+  ctx.beginPath(); ctx.moveTo(x, y + h - len); ctx.lineTo(x, y + h); ctx.lineTo(x + len, y + h); ctx.stroke();
+  // Bottom-Right
+  ctx.beginPath(); ctx.moveTo(x + w - len, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - len); ctx.stroke();
+  ctx.restore();
+}
+
+function avatar(ctx, img, cx, cy, r, name, c1 = T.mint, c2 = T.cyan) {
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
   if (img) {
@@ -348,7 +355,7 @@ function avatar(ctx, img, cx, cy, r, name, c1 = T.emerald, c2 = T.cyan) {
     const g = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
     g.addColorStop(0, c1); g.addColorStop(1, c2);
     ctx.fillStyle = g; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-    ctx.fillStyle = "#07101A";
+    ctx.fillStyle = "#05070E";
     ctx.font = `700 ${Math.round(r * 0.78)}px ${FONT}`;
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(initials(name), cx, cy + r * 0.04);
@@ -357,7 +364,7 @@ function avatar(ctx, img, cx, cy, r, name, c1 = T.emerald, c2 = T.cyan) {
 }
 
 /* ──────────────────────────────────────────────────────────────
- * CARD
+ * CARD RENDERER (UPGRADED STYLE)
  * ────────────────────────────────────────────────────────────── */
 async function createWelcomeCard({ userName, threadName, memberCount, inviterName, newUserImg, inviterImg, groupImg }) {
   const canvas = createCanvas(W * SCALE, H * SCALE);
@@ -369,165 +376,235 @@ async function createWelcomeCard({ userName, threadName, memberCount, inviterNam
   const safeInviter = readableText(inviterName) || "Someone";
   const safeGroup   = readableText(threadName)  || "Our Group";
 
-  /* Background: aurora + dot grid */
+  /* 1. Deep Space Background + Multi-Tone Aurora */
   ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H);
-  blob(ctx, 170, 130, 560, "52,211,153", 0.20);
-  blob(ctx, 1060, 560, 600, "167,139,250", 0.22);
-  blob(ctx, 880, 40, 440, "56,189,248", 0.14);
-  ctx.fillStyle = "rgba(255,255,255,0.05)";
-  for (let x = 12; x < W; x += 24) for (let y = 12; y < H; y += 24) ctx.fillRect(x, y, 1.5, 1.5);
+  blob(ctx, 180, 140, 580, "16, 185, 129", 0.22);   // Emerald Glow
+  blob(ctx, 1050, 520, 620, "139, 92, 246", 0.25);  // Violet Glow
+  blob(ctx, 860, 60, 460, "56, 189, 248", 0.18);    // Cyan Glow
+  blob(ctx, 450, 580, 380, "236, 72, 153", 0.10);   // Subtle Pink Accent
 
-  /* Frame */
-  const CX = 24, CY = 24, CW = W - 48, CH = H - 48;
-  glass(ctx, CX, CY, CW, CH, 28);
+  // Subtle Cyber Grid Lines + Dots
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.025)";
+  ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  /* 2. Main Glass Card Frame */
+  const CX = 28, CY = 28, CW = W - 56, CH = H - 56;
+  glass(ctx, CX, CY, CW, CH, 30, "rgba(11, 15, 29, 0.72)", "rgba(255, 255, 255, 0.08)");
+
+  // Gradient Outer Border
   ctx.save();
-  const frame = ctx.createLinearGradient(CX, CY, CX + CW, CY + CH);
-  frame.addColorStop(0, "rgba(56,189,248,0.55)");
-  frame.addColorStop(0.5, "rgba(255,255,255,0.06)");
-  frame.addColorStop(1, "rgba(167,139,250,0.55)");
-  ctx.strokeStyle = frame; ctx.lineWidth = 1.5;
-  rrect(ctx, CX, CY, CW, CH, 28); ctx.stroke();
+  const frameGrad = ctx.createLinearGradient(CX, CY, CX + CW, CY + CH);
+  frameGrad.addColorStop(0, "rgba(52, 211, 153, 0.65)");
+  frameGrad.addColorStop(0.5, "rgba(56, 189, 248, 0.25)");
+  frameGrad.addColorStop(1, "rgba(139, 92, 246, 0.65)");
+  ctx.strokeStyle = frameGrad;
+  ctx.lineWidth = 2;
+  rrect(ctx, CX, CY, CW, CH, 30);
+  ctx.stroke();
   ctx.restore();
 
-  /* Left panel */
-  const splitX = 440;
+  // Corner Tech Accents
+  drawCornerBrackets(ctx, CX + 14, CY + 14, CW - 28, CH - 28, 22, "rgba(56, 189, 248, 0.45)");
+
+  /* 3. Left Panel (Profile Spotlight) */
+  const splitX = 435;
   const leftCX = CX + (splitX - CX) / 2;
+
   ctx.save();
-  rrect(ctx, CX, CY, CW, CH, 28); ctx.clip();
-  ctx.fillStyle = "rgba(255,255,255,0.03)";
+  rrect(ctx, CX, CY, CW, CH, 30); ctx.clip();
+  // Subtle spotlight gradient on left panel
+  const leftGrad = ctx.createLinearGradient(CX, CY, splitX, CY + CH);
+  leftGrad.addColorStop(0, "rgba(52, 211, 153, 0.06)");
+  leftGrad.addColorStop(1, "rgba(56, 189, 248, 0.02)");
+  ctx.fillStyle = leftGrad;
   ctx.fillRect(CX, CY, splitX - CX, CH);
-  const div = ctx.createLinearGradient(0, CY, 0, CY + CH);
-  div.addColorStop(0, "rgba(255,255,255,0)");
-  div.addColorStop(0.5, "rgba(255,255,255,0.14)");
-  div.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = div; ctx.fillRect(splitX, CY, 1, CH);
+
+  // Glowing Vertical Divider
+  const div = ctx.createLinearGradient(0, CY + 20, 0, CY + CH - 20);
+  div.addColorStop(0, "rgba(56, 189, 248, 0)");
+  div.addColorStop(0.5, "rgba(56, 189, 248, 0.35)");
+  div.addColorStop(1, "rgba(139, 92, 246, 0)");
+  ctx.fillStyle = div;
+  ctx.fillRect(splitX, CY + 20, 1.5, CH - 40);
   ctx.restore();
 
-  // "NEW MEMBER" chip
+  // "NEW MEMBER" Neon Pill
   {
-    ctx.font = `700 14px ${FONT}`;
-    const label = "NEW MEMBER", gap = 2.6;
+    ctx.font = `700 13px ${FONT}`;
+    const label = "NEW MEMBER", gap = 2.8;
     const tw = spacedWidth(ctx, label, gap);
-    const cw = tw + 56, ch = 34, cx = leftCX - cw / 2, cy = 58;
-    glass(ctx, cx, cy, cw, ch, ch / 2, "rgba(52,211,153,0.12)");
-    ctx.fillStyle = T.emerald;
-    ctx.beginPath(); ctx.arc(cx + 20, cy + ch / 2, 4, 0, Math.PI * 2); ctx.fill();
+    const cw = tw + 54, ch = 34, cx = leftCX - cw / 2, cy = 62;
+    glass(ctx, cx, cy, cw, ch, ch / 2, "rgba(16, 185, 129, 0.14)", "rgba(52, 211, 153, 0.45)");
+
+    ctx.save();
+    ctx.fillStyle = T.mint;
+    ctx.shadowColor = T.mint; ctx.shadowBlur = 8;
+    ctx.beginPath(); ctx.arc(cx + 20, cy + ch / 2, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = T.mint;
     drawSpaced(ctx, label, cx + 34, cy + 22, gap);
   }
 
-  // Avatar with gradient ring + glow
-  const avR = 118, avY = 272;
+  // Avatar with Multi-Layer Neon Ring
+  const avR = 114, avY = 266;
   ctx.save();
-  ctx.shadowColor = "rgba(56,189,248,0.45)"; ctx.shadowBlur = 40;
+  ctx.shadowColor = "rgba(56, 189, 248, 0.55)";
+  ctx.shadowBlur = 45;
   const ring = ctx.createLinearGradient(leftCX - avR, avY - avR, leftCX + avR, avY + avR);
-  ring.addColorStop(0, T.emerald); ring.addColorStop(0.55, T.cyan); ring.addColorStop(1, T.violet);
-  ctx.strokeStyle = ring; ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.arc(leftCX, avY, avR + 12, 0, Math.PI * 2); ctx.stroke();
+  ring.addColorStop(0, T.mint);
+  ring.addColorStop(0.5, T.cyan);
+  ring.addColorStop(1, T.violet);
+  ctx.strokeStyle = ring;
+  ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(leftCX, avY, avR + 11, 0, Math.PI * 2); ctx.stroke();
   ctx.restore();
-  ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.arc(leftCX, avY, avR + 26, 0, Math.PI * 2); ctx.stroke();
+
+  // Dashed Outer Orbit Ring
+  ctx.save();
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([8, 8]);
+  ctx.beginPath(); ctx.arc(leftCX, avY, avR + 25, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+
   avatar(ctx, newUserImg, leftCX, avY, avR, safeUser);
 
-  // Name
+  // Active Online Status Dot on Avatar
   {
-    const { text, size } = fitText(ctx, safeUser, splitX - CX - 56, 36, 18);
+    const dotX = leftCX + avR * 0.72, dotY = avY + avR * 0.72;
+    ctx.save();
+    ctx.fillStyle = T.surface;
+    ctx.beginPath(); ctx.arc(dotX, dotY, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = T.mint;
+    ctx.shadowColor = T.mint; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.arc(dotX, dotY, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  // User Name
+  {
+    const { text, size } = fitText(ctx, safeUser, splitX - CX - 52, 34, 18);
     ctx.font = `700 ${size}px ${FONT}`;
     ctx.fillStyle = T.text; ctx.textAlign = "center";
-    ctx.fillText(text, leftCX, avY + avR + 64);
+    ctx.fillText(text, leftCX, avY + avR + 62);
   }
 
-  // Member badge
+  // Ordinal Member Badge
   {
-    const label = `${ordinal(memberCount)} member`;
-    ctx.font = `700 17px ${FONT}`;
+    const label = `${ordinal(memberCount)} Member`;
+    ctx.font = `700 16px ${FONT}`;
     const tw = ctx.measureText(label).width;
-    const bw = tw + 76, bh = 40, bx = leftCX - bw / 2, by = avY + avR + 86;
-    glass(ctx, bx, by, bw, bh, bh / 2, "rgba(52,211,153,0.14)");
-    sparkle(ctx, bx + 24, by + bh / 2, 7, T.emerald);
-    sparkle(ctx, bx + bw - 24, by + bh / 2, 7, T.emerald);
-    ctx.fillStyle = T.emerald; ctx.textAlign = "center";
-    ctx.fillText(label, leftCX, by + 26);
+    const bw = tw + 74, bh = 38, bx = leftCX - bw / 2, by = avY + avR + 84;
+    glass(ctx, bx, by, bw, bh, bh / 2, "rgba(56, 189, 248, 0.12)", "rgba(56, 189, 248, 0.40)");
+    sparkle(ctx, bx + 22, by + bh / 2, 6.5, T.cyan);
+    sparkle(ctx, bx + bw - 22, by + bh / 2, 6.5, T.cyan);
+    ctx.fillStyle = T.cyan; ctx.textAlign = "center";
+    ctx.fillText(label, leftCX, by + 25);
   }
 
-  /* Right panel */
-  const rX = splitX + 56, rRight = CX + CW - 48, rW = rRight - rX;
+  /* 4. Right Panel (Details & Cards) */
+  const rX = splitX + 52, rRight = CX + CW - 48, rW = rRight - rX;
 
-  // Eyebrow
-  ctx.font = `700 14px ${FONT}`;
+  // Eyebrow Tag
+  ctx.font = `700 13px ${FONT}`;
   ctx.fillStyle = T.cyan;
-  ctx.beginPath(); ctx.arc(rX + 4, 83, 4, 0, Math.PI * 2); ctx.fill();
-  drawSpaced(ctx, "WELCOME ABOARD", rX + 20, 88, 2.6);
+  ctx.beginPath(); ctx.arc(rX + 5, 80, 4, 0, Math.PI * 2); ctx.fill();
+  drawSpaced(ctx, "WELCOME ABOARD", rX + 20, 85, 2.8);
 
-  // Headline
+  // Main Gradient Headline
   ctx.save();
-  ctx.font = `700 68px ${FONT}`; ctx.textAlign = "left";
-  const hg = ctx.createLinearGradient(rX, 0, rX + 360, 0);
-  hg.addColorStop(0, "#FFFFFF"); hg.addColorStop(1, "#A5E3FF");
+  ctx.font = `700 66px ${FONT}`; ctx.textAlign = "left";
+  const hg = ctx.createLinearGradient(rX, 0, rX + 380, 0);
+  hg.addColorStop(0, "#FFFFFF");
+  hg.addColorStop(0.5, "#7DD3FC");
+  hg.addColorStop(1, "#C4B5FD");
   ctx.fillStyle = hg;
-  ctx.fillText("Welcome!", rX, 158);
+  ctx.fillText("Welcome!", rX, 154);
   ctx.restore();
-  ctx.font = `400 24px ${FONT}`; ctx.fillStyle = T.muted; ctx.textAlign = "left";
-  ctx.fillText("You've just joined", rX, 198);
 
-  // Group card
+  ctx.font = `400 22px ${FONT}`; ctx.fillStyle = T.muted; ctx.textAlign = "left";
+  ctx.fillText("You've officially joined the community", rX, 192);
+
+  // Group Info Card
   {
-    const y = 230, h = 132;
-    glass(ctx, rX, y, rW, h, 20, T.glassHi);
+    const y = 224, h = 132;
+    glass(ctx, rX, y, rW, h, 22, T.glassHi, "rgba(56, 189, 248, 0.25)");
 
     const gs = 88, gx = rX + 22, gy = y + 22;
     ctx.save();
-    rrect(ctx, gx, gy, gs, gs, 18); ctx.clip();
+    rrect(ctx, gx, gy, gs, gs, 20); ctx.clip();
     if (groupImg) cover(ctx, groupImg, gx, gy, gs, gs);
     else {
       const g = ctx.createLinearGradient(gx, gy, gx + gs, gy + gs);
       g.addColorStop(0, T.cyan); g.addColorStop(1, T.violet);
       ctx.fillStyle = g; ctx.fillRect(gx, gy, gs, gs);
-      ctx.fillStyle = "#07101A"; ctx.font = `700 ${Math.round(gs * 0.46)}px ${FONT}`;
+      ctx.fillStyle = "#05070E"; ctx.font = `700 ${Math.round(gs * 0.45)}px ${FONT}`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(initials(safeGroup), gx + gs / 2, gy + gs / 2 + 2);
     }
     ctx.restore();
-    ctx.strokeStyle = "rgba(56,189,248,0.55)"; ctx.lineWidth = 2;
-    rrect(ctx, gx, gy, gs, gs, 18); ctx.stroke();
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.65)"; ctx.lineWidth = 2;
+    rrect(ctx, gx, gy, gs, gs, 20); ctx.stroke();
 
     const tx = gx + gs + 22, tw = rRight - 22 - tx;
     ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-    ctx.font = `700 13px ${FONT}`; ctx.fillStyle = T.cyan;
-    drawSpaced(ctx, `GROUP · ${memberCount} MEMBERS`, tx, y + 38, 2);
+    ctx.font = `700 12px ${FONT}`; ctx.fillStyle = T.cyan;
+    drawSpaced(ctx, `COMMUNITY · ${memberCount} MEMBERS`, tx, y + 38, 2);
 
-    const { lines, size } = fitBlock(ctx, safeGroup, tw, 2, 32, 20);
+    const { lines, size } = fitBlock(ctx, safeGroup, tw, 2, 31, 19);
     ctx.font = `700 ${size}px ${FONT}`; ctx.fillStyle = T.text; ctx.textAlign = "left";
     const lh = Math.round(size * 1.15);
     const base = lines.length === 1 ? y + 88 : y + 74;
     lines.forEach((ln, i) => ctx.fillText(ln, tx, base + i * lh));
   }
 
-  // Added-by card
+  // Inviter / Added-by Card
   {
-    const y = 382, h = 92;
-    glass(ctx, rX, y, rW, h, 20);
+    const y = 376, h = 92;
+    glass(ctx, rX, y, rW, h, 22, T.glass, "rgba(245, 158, 11, 0.25)");
     const r = 30, cx = rX + 22 + r, cy = y + h / 2;
     ctx.save();
-    ctx.strokeStyle = "rgba(251,191,36,0.7)"; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "rgba(245, 158, 11, 0.8)"; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
-    avatar(ctx, inviterImg, cx, cy, r, safeInviter, T.gold, T.violet);
+    avatar(ctx, inviterImg, cx, cy, r, safeInviter, T.gold, T.pink);
 
     const tx = cx + r + 22, tw = rRight - 22 - tx;
     ctx.textAlign = "left";
-    ctx.font = `700 13px ${FONT}`; ctx.fillStyle = T.gold;
-    drawSpaced(ctx, "ADDED BY", tx, y + 38, 2);
-    const { text, size } = fitText(ctx, safeInviter, tw, 26, 15);
+    ctx.font = `700 12px ${FONT}`; ctx.fillStyle = T.gold;
+    drawSpaced(ctx, "INVITED BY", tx, y + 38, 2);
+    const { text, size } = fitText(ctx, safeInviter, tw, 25, 15);
     ctx.font = `700 ${size}px ${FONT}`; ctx.fillStyle = T.text;
-    ctx.fillText(text, tx, y + 70);
+    ctx.fillText(text, tx, y + 69);
   }
 
-  // Footer
+  /* 5. Footer */
   {
-    const y = 520;
+    const y = 514;
     const g = ctx.createLinearGradient(rX, 0, rRight, 0);
-    g.addColorStop(0, "rgba(255,255,255,0.14)"); g.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = g; ctx.fillRect(rX, y, rW, 1);
+    g.addColorStop(0, "rgba(56, 189, 248, 0.35)");
+    g.addColorStop(1, "rgba(139, 92, 246, 0.05)");
+    ctx.fillStyle = g; ctx.fillRect(rX, y, rW, 1.5);
 
-    sparkle(ctx, rX + 8, 562, 8, T.cyan);
-   
+    sparkle(ctx, rX + 8, 554, 7.5, T.mint);
+    ctx.font = `600 15px ${FONT}`;
+    ctx.fillStyle = T.muted;
+    ctx.textAlign = "left";
+    ctx.fillText("Glad to have you here — enjoy your stay!", rX + 26, 559);
+
+    ctx.font = `600 13px ${FONT}`;
+    ctx.fillStyle = "rgba(248, 250, 252, 0.42)";
+    ctx.textAlign = "right";
+    ctx.fillText(BRAND, rRight, 559);
+  }
+
+  // Save image to cache folder and return path
+  const tmpDir = path.join(__dirname, "cache");
+  await fs.ensureDir(tmpDir);
+  const outPath = path.join(tmpDir, `welcome_${Date.now()}_${Math.floor(Math.random() * 10000)}.png`);
+  await fs.writeFile(outPath, canvas.toBuffer("image/png"));
+  return outPath;
+}
