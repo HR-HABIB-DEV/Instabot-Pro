@@ -41,12 +41,12 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1804621828.367,
+        "expirationDate": 1804763568.734,
         "storeId": null
     },
     {
         "name": "csrftoken",
-        "value": "TJjAfq193UFI0hLOdiREiL5fYLlxkj5y",
+        "value": "5OzYQEBBLBdGINOJLUsGbNCMcYJyCtdb",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
@@ -56,7 +56,7 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1831405808.385,
+        "expirationDate": 1831547565.949,
         "storeId": null
     },
     {
@@ -101,7 +101,7 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1797450616,
+        "expirationDate": 1797592350,
         "storeId": null
     },
     {
@@ -121,7 +121,7 @@
     },
     {
         "name": "sessionid",
-        "value": "57335114112%3ABnJci1iktNRjSp%3A1%3AAYklRIA3gwRu9Ppouf2cNRvpKLHxA4AkzUA1G1mxFg",
+        "value": "57335114112%3AhJI8SovWvUIEtP%3A10%3AAYnhayO0CxWZpdZPS4Io6jvFnpBKHr9sCEMP6EuJsA",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
@@ -131,7 +131,7 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1828381566.439,
+        "expirationDate": 1828523537.024,
         "storeId": null
     },
     {
@@ -146,12 +146,12 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1797450607,
+        "expirationDate": 1797592350,
         "storeId": null
     },
     {
         "name": "rur",
-        "value": "HIL%2C57335114112%2C1798055429%3A01ff039740cb34934f1f6182c1ee1a5cad891ff0a12774605fdc53437302b3e68dc94d64",
+        "value": "MAZ%2C57335114112%2C1798197168%3A01ff066150745d5da51834d22ce1524a6e01efbe2415b9e87fc46f5834841fa510d3e9b0",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
