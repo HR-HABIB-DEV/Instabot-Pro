@@ -41,7 +41,7 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1804793013.577,
+        "expirationDate": 1804848776.401,
         "storeId": null
     },
     {
@@ -56,7 +56,7 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1831577013.198,
+        "expirationDate": 1831632773.616,
         "storeId": null
     },
     {
@@ -101,7 +101,7 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1797621811,
+        "expirationDate": 1797677574,
         "storeId": null
     },
     {
@@ -121,7 +121,7 @@
     },
     {
         "name": "sessionid",
-        "value": "57335114112%3AocX1cfTDKVjgqB%3A14%3AAYmA8g9VzsWtkRL3DkFbepsg0ao9wwhrwGOzpqovwA",
+        "value": "57335114112%3AJuu7Ko0Uk1k9VD%3A19%3AAYlMRtgSC5guhYM8xkxHYAQiRVl_fGYN8gdy5eJOjg",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
@@ -131,7 +131,7 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1828552685.626,
+        "expirationDate": 1828608502.12,
         "storeId": null
     },
     {
@@ -146,12 +146,12 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1797621811,
+        "expirationDate": 1797677574,
         "storeId": null
     },
     {
         "name": "rur",
-        "value": "HIL%2C57335114112%2C1798226613%3A01ff492fe1f542e43bfe7b07761b2de76db4237ff7cbd8d7b95305b93f4c66296d1b6cfd",
+        "value": "MAZ%2C57335114112%2C1798282376%3A01ffc08684541b89dfe69c647bbb701c9215dfd2e683814f275dd13ff23b53083f98151f",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
