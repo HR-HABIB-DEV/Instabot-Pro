@@ -198,7 +198,7 @@ module.exports = {
 
     // RANDOM GIF
     const gifURLs = [
-      "",
+      "https://i.imgur.com/QcL7DAY.mp4",
       "",
       ""
     ];
