@@ -41,7 +41,7 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1805092345.949,
+        "expirationDate": 1805121337.945,
         "storeId": null
     },
     {
@@ -56,7 +56,7 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1831876343.102,
+        "expirationDate": 1831905311.44,
         "storeId": null
     },
     {
@@ -101,7 +101,7 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1797921141,
+        "expirationDate": 1797950107,
         "storeId": null
     },
     {
@@ -146,12 +146,12 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1797921141,
+        "expirationDate": 1797950107,
         "storeId": null
     },
     {
         "name": "rur",
-        "value": "MAZ%2C57335114112%2C1798525946%3A01ffa0d047ad1503da9a19e2e5bf5c67d5afce8179e9c1b57a72ca3d5401650c94bca5b5",
+        "value": "MAZ%2C57335114112%2C1798554937%3A01ff21d4b24a70c90a18c8ccf9887d5556c697e7c083d438b8c394b46bc7a3f22bc82e71",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
