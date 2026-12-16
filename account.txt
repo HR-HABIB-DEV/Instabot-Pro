@@ -1,22 +1,7 @@
 [
     {
-        "name": "ps_n",
-        "value": "1",
-        "domain": ".instagram.com",
-        "hostOnly": false,
-        "path": "/",
-        "secure": true,
-        "httpOnly": true,
-        "sameSite": "no_restriction",
-        "session": false,
-        "firstPartyDomain": "",
-        "partitionKey": null,
-        "expirationDate": 1831404903.206,
-        "storeId": null
-    },
-    {
         "name": "datr",
-        "value": "Z60Za0KAxxh9Kq9-AtarGNKN",
+        "value": "bL4ia7djD1zEOPfyQgwZDQsV",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
@@ -26,12 +11,12 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1831404902.886,
+        "expirationDate": 1831999084.161,
         "storeId": null
     },
     {
         "name": "ds_user_id",
-        "value": "57335114112",
+        "value": "53567055904",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
@@ -41,12 +26,12 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1805121337.945,
+        "expirationDate": 1805215355.955,
         "storeId": null
     },
     {
         "name": "csrftoken",
-        "value": "5OzYQEBBLBdGINOJLUsGbNCMcYJyCtdb",
+        "value": "EKulwAH1ElWjpN1j5gVMgpyV7l7Qt71L",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
@@ -56,12 +41,12 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1831905311.44,
+        "expirationDate": 1831999354.342,
         "storeId": null
     },
     {
         "name": "ig_did",
-        "value": "FAF870F6-3C0B-41B8-BAEE-FF5D202B2B10",
+        "value": "132670CB-BCD3-44FD-AF4C-3D2041204BC8",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
@@ -71,22 +56,7 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1828380902.886,
-        "storeId": null
-    },
-    {
-        "name": "ps_l",
-        "value": "1",
-        "domain": ".instagram.com",
-        "hostOnly": false,
-        "path": "/",
-        "secure": true,
-        "httpOnly": true,
-        "sameSite": "lax",
-        "session": false,
-        "firstPartyDomain": "",
-        "partitionKey": null,
-        "expirationDate": 1831404903.206,
+        "expirationDate": 1828975084.161,
         "storeId": null
     },
     {
@@ -101,12 +71,12 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1797950107,
+        "expirationDate": 1798044149,
         "storeId": null
     },
     {
         "name": "mid",
-        "value": "axmtZwABAAG-Fu6B6E3OvD6jkGR8",
+        "value": "ayK-bAABAAErYvHbbj8oIsEJXt5L",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
@@ -116,12 +86,12 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1831404904,
+        "expirationDate": 1831999086,
         "storeId": null
     },
     {
         "name": "sessionid",
-        "value": "57335114112%3A2SLmwOrtLfHL9g%3A25%3AAYmKF1aw_doWToggWg1TB6HhlRXv0I2J7orsAbPImw",
+        "value": "53567055904%3ANclGOCnEwc0nlO%3A29%3AAYlQijvXBliAqjL9aTnG9l7UjBRUM37-37vVscDqng",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
@@ -131,7 +101,7 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1828852343.102,
+        "expirationDate": 1828975167.208,
         "storeId": null
     },
     {
@@ -146,12 +116,12 @@
         "session": false,
         "firstPartyDomain": "",
         "partitionKey": null,
-        "expirationDate": 1797950107,
+        "expirationDate": 1798044149,
         "storeId": null
     },
     {
         "name": "rur",
-        "value": "MAZ%2C57335114112%2C1798554937%3A01ff21d4b24a70c90a18c8ccf9887d5556c697e7c083d438b8c394b46bc7a3f22bc82e71",
+        "value": "MAZ%2C53567055904%2C1798648954%3A01ff0775ef86dd7f630b97f37364f2ffd7ebe603c9a66c88fd4d50493bd10c8735c06cda",
         "domain": ".instagram.com",
         "hostOnly": false,
         "path": "/",
